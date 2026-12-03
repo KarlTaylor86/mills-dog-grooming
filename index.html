@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#9ad3d8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mills Grooming">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Mills Mobile Dog Grooming – Log</title>
+<style>
+:root{--p:#1f5f64;--a:#d97f06;--a2:#fdf0dc;--bg:#f4f6f7;--card:#fff;--ink:#1f2328;--mute:#6b7280;--line:#e2e6e9;--rent:#2b8a91;--rent2:#e3f4f5;--danger:#b91c1c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:#9ad3d8;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.brand{display:flex;justify-content:center;padding:calc(env(safe-area-inset-top) + 6px) 12px 4px}
+.brand img{height:60px;width:auto}
+.monthbar{display:flex;align-items:center;justify-content:space-between;background:var(--p);color:#fff;padding:8px 12px}
+.monthbar button{background:rgba(255,255,255,.15);border:0;color:#fff;width:44px;height:38px;border-radius:10px;font-size:22px;line-height:1}
+.monthbar span{font-weight:600;font-size:17px}
+main{padding:12px 14px;max-width:640px;margin:0 auto}
+.totals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
+.tile{background:var(--card);border-radius:14px;padding:10px 12px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.tile small{display:block;color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.tile b{font-size:17px}
+.tile.big{grid-column:1/-1;background:var(--p);color:#fff}
+.tile.big small{color:#bfe3e6}.tile.big b{font-size:24px}
+.day{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin:16px 4px 6px;font-weight:600}
+.item{background:var(--card);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;box-shadow:0 1px 2px rgba(0,0,0,.06);cursor:pointer}
+.item .t{font-weight:650;font-size:17px}
+.item .s{font-size:14px;color:var(--mute);margin-top:2px}
+.item .amt{font-weight:700;font-size:17px;color:var(--a);white-space:nowrap}
+.item.rent .amt{color:var(--rent)}
+a.tel{color:var(--a);text-decoration:none;font-weight:600}
+.empty{text-align:center;color:var(--mute);padding:36px 20px;line-height:1.6}
+.empty .big{font-size:44px}
+.banner{background:#fff7e6;border:1px solid #fcd9a0;color:#8a4b08;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px}
+.banner button{margin-left:6px;border:0;background:#8a4b08;color:#fff;border-radius:8px;padding:5px 10px;font-weight:600}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;border:0;background:none;padding:8px 0 10px;font-size:12px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px;font-family:inherit}
+nav button .i{font-size:22px;filter:grayscale(1);opacity:.7}
+nav button.on{color:var(--p);font-weight:700}
+nav button.on .i{filter:none;opacity:1}
+.fab{position:fixed;right:18px;bottom:calc(82px + env(safe-area-inset-bottom));height:56px;padding:0 22px;border-radius:28px;border:0;background:var(--a);color:#fff;font-size:17px;font-weight:700;box-shadow:0 6px 16px rgba(217,127,6,.45);z-index:6;font-family:inherit}
+.fab.rentfab{background:var(--rent);box-shadow:0 6px 16px rgba(43,138,145,.4)}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:10;align-items:flex-end;justify-content:center}
+.sheet-bg.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:640px;max-height:94vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+.sheet h2{margin:0 0 6px;font-size:21px}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px;font-weight:600}
+input,textarea,select{width:100%;font-size:17px;padding:12px;border:1px solid #cfd6db;border-radius:12px;background:#fafbfc;font-family:inherit;color:inherit}
+input:focus,textarea:focus{outline:2px solid var(--a);border-color:transparent;background:#fff}
+.money{position:relative}.money:before{content:"£";position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:17px;color:var(--mute)}
+.money input{padding-left:28px}
+.hint{font-size:13px;color:var(--a);margin-top:4px;min-height:1em}
+.btns{display:flex;gap:10px;margin-top:20px}
+.btn{flex:1;padding:14px;border-radius:12px;border:0;font-size:17px;font-weight:700;background:var(--a);color:#fff;font-family:inherit;cursor:pointer}
+.btn.dark{background:var(--p)}
+.btn.sec{background:#eef1f3;color:var(--ink)}
+.btn.del{background:#fee2e2;color:var(--danger);flex:0 0 auto}
+.btn.rentbtn{background:var(--rent)}
+.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.card h3{margin:0 0 10px;font-size:16px}
+.card p{margin:6px 0;color:var(--mute);font-size:14px;line-height:1.5}
+.stack .btn{display:block;width:100%;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 4px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase}
+tr.cur td{background:var(--a2);font-weight:600}
+tfoot td{font-weight:700;border-bottom:0}
+.search{margin-bottom:10px}
+.client .dogs{font-size:14px;margin-top:2px}
+.client .meta{font-size:13px;color:var(--mute);margin-top:2px}
+.mini{border:0;background:var(--a2);color:var(--a);font-weight:700;border-radius:10px;padding:8px 12px;font-size:14px;font-family:inherit;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--p);color:#fff;padding:10px 18px;border-radius:20px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:20}
+.toast.show{opacity:1}
+.seg{display:flex;background:#eef1f3;border-radius:12px;padding:3px;margin-bottom:4px}
+.seg button{flex:1;border:0;background:none;padding:9px;border-radius:10px;font-size:15px;font-weight:600;color:var(--mute);font-family:inherit}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="logo-header.png" alt="Mills Mobile Dog Grooming"></div>
+  <div class="monthbar" id="monthbar">
+    <button onclick="shiftMonth(-1)" aria-label="Previous month">‹</button>
+    <span id="mlabel"></span>
+    <button onclick="shiftMonth(1)" aria-label="Next month">›</button>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<button class="fab" id="fab" onclick="fabClick()">+ Add</button>
+
+<nav>
+  <button data-t="grooms" onclick="go('grooms')"><span class="i">🐶</span>Grooms</button>
+  <button data-t="rent" onclick="go('rent')"><span class="i">🪑</span>Table rent</button>
+  <button data-t="clients" onclick="go('clients')"><span class="i">📇</span>Clients</button>
+  <button data-t="summary" onclick="go('summary')"><span class="i">📊</span>Totals</button>
+  <button data-t="more" onclick="go('more')"><span class="i">📤</span>Export</button>
+</nav>
+
+<div class="sheet-bg" id="sheetbg"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="restorefile" accept=".json,application/json" hidden>
+
+<script>
+'use strict';
+const KEY = 'mills-grooming-log-v1';
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+// ---------- storage ----------
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY));
+    if (d && Array.isArray(d.grooms)) return { grooms: d.grooms, rents: d.rents || [], settings: d.settings || {} };
+  } catch (e) {}
+  return { grooms: [], rents: [], settings: {} };
+}
+let db = load();
+function save() { localStorage.setItem(KEY, JSON.stringify(db)); }
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+
+// ---------- helpers ----------
+const fmtGBP = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' });
+const money = n => fmtGBP.format(+n || 0);
+const pad = n => String(n).padStart(2, '0');
+const isoOf = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const today = () => isoOf(new Date());
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const sum = (a, k) => a.reduce((s, x) => s + (+x[k] || 0), 0);
+const $ = id => document.getElementById(id);
+function dateObj(iso) { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); }
+function fmtDate(iso) { return dateObj(iso).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); }
+function fmtDateLong(iso) { return dateObj(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); }
+function monthLabel(m) { const [y, mo] = m.split('-').map(Number); return new Date(y, mo - 1, 1).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }); }
+function parseMoney(v) { v = String(v || '').replace(/[£\s]/g, ''); if (!v.includes('.')) v = v.replace(',', '.'); v = v.replace(/,/g, ''); const n = parseFloat(v); return isFinite(n) ? Math.round(n * 100) / 100 : NaN; }
+function telHref(p) { return 'tel:' + String(p).replace(/[^\d+]/g, ''); }
+function telLink(p) { return p ? `<a class="tel" href="${telHref(p)}" onclick="event.stopPropagation()">${esc(p)}</a>` : ''; }
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2000); }
+
+// ---------- state ----------
+let ym = today().slice(0, 7);
+let tab = 'grooms';
+const inMonth = a => a.filter(x => x.date.startsWith(ym));
+function shiftMonth(n) { const [y, m] = ym.split('-').map(Number); const d = new Date(y, m - 1 + n, 1); ym = d.getFullYear() + '-' + pad(d.getMonth() + 1); render(); }
+function go(t) { tab = t; render(); window.scrollTo(0, 0); }
+function defaultDate() { return today().startsWith(ym) ? today() : ym + '-01'; }
+function fabClick() { tab === 'rent' ? openRent() : openGroom(); }
+
+// ---------- rendering ----------
+function render() {
+  $('mlabel').textContent = monthLabel(ym);
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
+  const fab = $('fab');
+  fab.style.display = ['grooms', 'rent', 'clients'].includes(tab) ? '' : 'none';
+  fab.textContent = tab === 'rent' ? '+ Add rent' : '+ Add groom';
+  fab.classList.toggle('rentfab', tab === 'rent');
+  $('monthbar').style.display = ['clients', 'more'].includes(tab) ? 'none' : '';
+  $('main').innerHTML = views[tab]();
+  if (tab === 'clients') drawClients();
+}
+
+function groupByDay(list, rowFn, amtKey) {
+  const sorted = [...list].sort((a, b) => b.date.localeCompare(a.date) || (b.created || 0) - (a.created || 0));
+  let h = '', cur = null;
+  for (const x of sorted) {
+    if (x.date !== cur) {
+      cur = x.date;
+      const dayTotal = sum(sorted.filter(y => y.date === cur), amtKey);
+      h += `<div class="day"><span>${fmtDate(cur)}</span><span>${money(dayTotal)}</span></div>`;
+    }
+    h += rowFn(x);
+  }
+  return h;
+}
+
+function backupBanner() {
+  const n = db.grooms.length + db.rents.length;
+  if (n < 5) return '';
+  const last = db.settings.lastExport;
+  const days = last ? (Date.now() - dateObj(last)) / 864e5 : Infinity;
+  if (days < 30) return '';
+  return `<div class="banner">${last ? 'It has been a while since your last' : 'You haven\'t made a'} backup. <button onclick="go('more')">Back up</button></div>`;
+}
+
+const views = {
+  grooms() {
+    const g = inMonth(db.grooms), r = inMonth(db.rents);
+    let h = backupBanner() + `<div class="totals">
+      <div class="tile"><small>Dogs</small><b>${g.length}</b></div>
+      <div class="tile"><small>Grooming</small><b>${money(sum(g, 'price'))}</b></div>
+      <div class="tile"><small>Table rent</small><b>${money(sum(r, 'amount'))}</b></div>
+      <div class="tile big"><small>${MONTHS[+ym.slice(5) - 1]} total income</small><b>${money(sum(g, 'price') + sum(r, 'amount'))}</b></div></div>`;
+    if (!g.length) return h + `<div class="empty"><div class="big">🛁</div>No grooms logged for ${monthLabel(ym)}.<br>Tap <b>+ Add groom</b> to log one.</div>`;
+    return h + groupByDay(g, x => `<div class="item" onclick="openGroom('${x.id}')">
+        <div><div class="t">${esc(x.dog)}</div>
+        <div class="s">${esc(x.client || '')}${x.client && x.phone ? ' · ' : ''}${telLink(x.phone)}</div>
+        ${x.notes ? `<div class="s">${esc(x.notes)}</div>` : ''}</div>
+        <div class="amt">${money(x.price)}</div></div>`, 'price');
+  },
+
+  rent() {
+    const r = inMonth(db.rents);
+    let h = `<div class="totals">
+      <div class="tile"><small>Days rented</small><b>${new Set(r.map(x => x.date)).size}</b></div>
+      <div class="tile"><small>Entries</small><b>${r.length}</b></div>
+      <div class="tile"><small>Rent income</small><b>${money(sum(r, 'amount'))}</b></div></div>`;
+    if (!r.length) return h + `<div class="empty"><div class="big">🪑</div>No table rent logged for ${monthLabel(ym)}.<br>Tap <b>+ Add rent</b> to log a day.</div>`;
+    return h + groupByDay(r, x => `<div class="item rent" onclick="openRent('${x.id}')">
+        <div><div class="t">${esc(x.renter || 'Table rent')}</div>${x.notes ? `<div class="s">${esc(x.notes)}</div>` : ''}</div>
+        <div class="amt">${money(x.amount)}</div></div>`, 'amount');
+  },
+
+  clients() {
+    return `<div class="search"><input id="q" type="search" placeholder="Search owner, dog or phone…" oninput="drawClients()" autocomplete="off"></div><div id="clist"></div>`;
+  },
+
+  summary() {
+    const g = inMonth(db.grooms), r = inMonth(db.rents);
+    const gi = sum(g, 'price'), ri = sum(r, 'amount');
+    const y = ym.slice(0, 4);
+    let rows = '', tg = 0, tr = 0, tn = 0;
+    for (let m = 1; m <= 12; m++) {
+      const key = y + '-' + pad(m);
+      const mg = db.grooms.filter(x => x.date.startsWith(key)), mr = db.rents.filter(x => x.date.startsWith(key));
+      const a = sum(mg, 'price'), b = sum(mr, 'amount');
+      tg += a; tr += b; tn += mg.length;
+      rows += `<tr class="${key === ym ? 'cur' : ''}" onclick="ym='${key}';render()"><td>${MONTHS[m - 1]}</td><td>${mg.length || ''}</td><td>${a ? money(a) : '–'}</td><td>${b ? money(b) : '–'}</td><td>${a + b ? money(a + b) : '–'}</td></tr>`;
+    }
+    // UK tax year (6 Apr – 5 Apr) containing the selected month
+    const yy = +y, mm = +ym.slice(5);
+    const start = (mm >= 4 ? yy : yy - 1) + '-04-06', end = (mm >= 4 ? yy + 1 : yy) + '-04-05';
+    const tyG = db.grooms.filter(x => x.date >= start && x.date <= end), tyR = db.rents.filter(x => x.date >= start && x.date <= end);
+    const tyLabel = start.slice(0, 4) + '/' + end.slice(2, 4);
+    return `<div class="totals">
+        <div class="tile"><small>Dogs</small><b>${g.length}</b></div>
+        <div class="tile"><small>Avg groom</small><b>${g.length ? money(gi / g.length) : '–'}</b></div>
+        <div class="tile"><small>Rent days</small><b>${new Set(r.map(x => x.date)).size}</b></div>
+        <div class="tile"><small>Grooming</small><b>${money(gi)}</b></div>
+        <div class="tile"><small>Table rent</small><b>${money(ri)}</b></div>
+        <div class="tile"><small>Total</small><b>${money(gi + ri)}</b></div></div>
+      <div class="card" style="margin-top:10px"><h3>${y} by month</h3>
+        <table><thead><tr><th>Month</th><th>Dogs</th><th>Grooms</th><th>Rent</th><th>Total</th></tr></thead>
+        <tbody>${rows}</tbody>
+        <tfoot><tr><td>${y}</td><td>${tn}</td><td>${money(tg)}</td><td>${money(tr)}</td><td>${money(tg + tr)}</td></tr></tfoot></table></div>
+      <div class="card"><h3>Tax year ${tyLabel}</h3>
+        <p>6 Apr ${start.slice(0, 4)} – 5 Apr ${end.slice(0, 4)}</p>
+        <table><tbody>
+          <tr><td>Dogs groomed</td><td>${tyG.length}</td></tr>
+          <tr><td>Grooming income</td><td>${money(sum(tyG, 'price'))}</td></tr>
+          <tr><td>Table rent income</td><td>${money(sum(tyR, 'amount'))}</td></tr>
+        </tbody><tfoot><tr><td>Total income</td><td>${money(sum(tyG, 'price') + sum(tyR, 'amount'))}</td></tr></tfoot></table></div>`;
+  },
+
+  more() {
+    const last = db.settings.lastExport;
+    return `<div class="card stack"><h3>📧 Email a CSV</h3>
+        <p>Creates a spreadsheet file (opens in Excel / Google Sheets) and opens the share menu – choose <b>Gmail</b> to email it.</p>
+        <label>Which records?</label>
+        <div class="seg" id="rangeSeg">
+          <button class="on" data-r="month" onclick="setRange(this)">${MONTHS[+ym.slice(5) - 1]} ${ym.slice(0, 4)}</button>
+          <button data-r="taxyear" onclick="setRange(this)">Tax year</button>
+          <button data-r="all" onclick="setRange(this)">Everything</button>
+        </div>
+        <button class="btn" onclick="emailCSV()">📧 Email CSV</button>
+        <button class="btn sec" onclick="downloadCSV()">⬇️ Just save CSV to phone</button>
+      </div>
+      <div class="card"><h3>🪑 Table renter</h3>
+        <p>Name filled in automatically on new rent entries.</p>
+        <input id="renter" placeholder="Subcontractor's name" autocapitalize="words" value="${esc(db.settings.renter || '')}" onchange="db.settings.renter=this.value.trim();save();toast('Saved')">
+      </div>
+      <div class="card stack"><h3>💾 Backup</h3>
+        <p>Everything is stored on this phone only. Email a full backup now and then so nothing is lost if the phone is lost or replaced.
+        ${last ? `<br>Last backup/export: <b>${fmtDateLong(last)}</b>` : ''}</p>
+        <p>${db.grooms.length} grooms · ${db.rents.length} rent entries stored.</p>
+        <button class="btn dark" onclick="backup()">📧 Email / save full backup</button>
+        <button class="btn sec" onclick="$('restorefile').click()">♻️ Restore from backup file</button>
+      </div>`;
+  }
+};
+
+// ---------- clients ----------
+let clientCache = [];
+function buildClients() {
+  const map = new Map();
+  const sorted = [...db.grooms].sort((a, b) => a.date.localeCompare(b.date));
+  for (const g of sorted) {
+    const key = (g.phone || '').replace(/\D/g, '') || (g.client || '').trim().toLowerCase() || 'dog:' + g.dog.toLowerCase();
+    let c = map.get(key);
+    if (!c) { c = { client: '', phone: '', dogs: new Map(), visits: 0, total: 0, last: '', lastPrice: 0 }; map.set(key, c); }
+    c.dogs.set(g.dog.trim().toLowerCase(), g.dog.trim());
+    c.visits++; c.total += +g.price || 0;
+    c.last = g.date; c.lastPrice = g.price;
+    if (g.client) c.client = g.client;
+    if (g.phone) c.phone = g.phone;
+  }
+  return [...map.values()].sort((a, b) => b.last.localeCompare(a.last));
+}
+function drawClients() {
+  const q = ($('q')?.value || '').trim().toLowerCase();
+  const qd = q.replace(/\D/g, '');
+  clientCache = buildClients().filter(c => !q ||
+    c.client.toLowerCase().includes(q) || [...c.dogs.values()].some(d => d.toLowerCase().includes(q)) ||
+    (qd && c.phone.replace(/\D/g, '').includes(qd)));
+  $('clist').innerHTML = clientCache.length ? clientCache.map((c, i) => `
+    <div class="item client"><div style="min-width:0">
+      <div class="t">${esc(c.client || 'No name')}</div>
+      <div class="dogs">🐶 ${esc([...c.dogs.values()].join(', '))}</div>
+      ${c.phone ? `<div class="s">📞 ${telLink(c.phone)}</div>` : ''}
+      <div class="meta">${c.visits} groom${c.visits === 1 ? '' : 's'} · ${money(c.total)} · last ${fmtDateLong(c.last)}</div></div>
+      <button class="mini" onclick="groomFromClient(${i})">+ Groom</button></div>`).join('')
+    : `<div class="empty"><div class="big">📇</div>${q ? 'No matching clients.' : 'Clients appear here automatically once you log grooms.'}</div>`;
+}
+function groomFromClient(i) {
+  const c = clientCache[i];
+  const dogs = [...c.dogs.values()];
+  openGroom(null, { client: c.client, phone: c.phone, dog: dogs.length === 1 ? dogs[0] : '', price: dogs.length === 1 ? c.lastPrice : '' });
+}
+
+// ---------- forms ----------
+function sheet(html) { $('sheet').innerHTML = html; $('sheetbg').classList.add('open'); }
+function hideSheet() { $('sheetbg').classList.remove('open'); $('sheet').innerHTML = ''; }
+function closeSheet() {
+  if (!$('sheetbg').classList.contains('open')) return;
+  hideSheet();
+  if (history.state && history.state.sheet) history.back();
+}
+function uniq(list) { const m = new Map(); for (const v of list) if (v && v.trim()) m.set(v.trim().toLowerCase(), v.trim()); return [...m.values()].sort((a, b) => a.localeCompare(b)); }
+function lastGroomBy(field, val) {
+  val = (val || '').trim().toLowerCase(); if (!val) return null;
+  return [...db.grooms].filter(g => (g[field] || '').trim().toLowerCase() === val).sort((a, b) => b.date.localeCompare(a.date))[0] || null;
+}
+
+function openGroom(id, pre = {}) {
+  const x = id ? db.grooms.find(g => g.id === id) : null;
+  const v = x || Object.assign({ date: defaultDate() }, pre);
+  const dogs = uniq(db.grooms.map(g => g.dog)), clients = uniq(db.grooms.map(g => g.client));
+  sheet(`<h2>${x ? 'Edit groom' : 'New groom'} 🐶</h2>
+  <form id="f" autocomplete="off">
+    <label for="f-date">Date</label><input id="f-date" type="date" name="date" required value="${esc(v.date)}">
+    <label for="f-dog">Dog's name</label><input id="f-dog" name="dog" required list="dl-dogs" autocapitalize="words" placeholder="e.g. Bella" value="${esc(v.dog || '')}">
+    <div class="hint" id="doghint"></div>
+    <label for="f-client">Owner's name</label><input id="f-client" name="client" list="dl-clients" autocapitalize="words" placeholder="e.g. Sarah Jones" value="${esc(v.client || '')}">
+    <label for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" inputmode="tel" placeholder="e.g. 07700 900123" value="${esc(v.phone || '')}">
+    <label for="f-price">Price of groom</label><div class="money"><input id="f-price" name="price" required inputmode="decimal" placeholder="0.00" value="${v.price !== undefined && v.price !== '' ? esc((+v.price).toFixed(2)) : ''}"></div>
+    <label for="f-notes">Notes (optional)</label><textarea id="f-notes" name="notes" rows="2" placeholder="e.g. full groom, nails, breed">${esc(v.notes || '')}</textarea>
+    <div class="btns">${x ? `<button type="button" class="btn del" onclick="delRec('grooms','${x.id}')">🗑</button>` : ''}
+      <button type="button" class="btn sec" onclick="closeSheet()">Cancel</button>
+      <button type="submit" class="btn">Save</button></div>
+  </form>
+  <datalist id="dl-dogs">${dogs.map(d => { const l = lastGroomBy('dog', d); return `<option value="${esc(d)}">${esc(l && l.client ? l.client : '')}</option>`; }).join('')}</datalist>
+  <datalist id="dl-clients">${clients.map(c => `<option value="${esc(c)}">`).join('')}</datalist>`);
+
+  const f = $('f');
+  const fillFromDog = () => {
+    const l = lastGroomBy('dog', f.dog.value);
+    if (!l) { $('doghint').textContent = ''; return; }
+    f.dog.value = l.dog;
+    if (!f.client.value) f.client.value = l.client || '';
+    if (!f.phone.value) f.phone.value = l.phone || '';
+    $('doghint').textContent = `Last groomed ${fmtDateLong(l.date)} for ${money(l.price)}`;
+    f.price.placeholder = (+l.price).toFixed(2);
+  };
+  f.dog.addEventListener('change', fillFromDog);
+  f.dog.addEventListener('blur', fillFromDog);
+  f.client.addEventListener('change', () => { const l = lastGroomBy('client', f.client.value); if (l && !f.phone.value) f.phone.value = l.phone || ''; });
+  if (!x && v.dog) fillFromDog();
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const price = parseMoney(f.price.value || (x ? '' : ''));
+    if (!f.dog.value.trim()) { f.dog.focus(); return toast("Enter the dog's name"); }
+    if (isNaN(price) || price < 0) { f.price.focus(); return toast('Enter the price'); }
+    if (!f.date.value) { f.date.focus(); return toast('Pick a date'); }
+    const rec = { id: x ? x.id : uid(), created: x ? x.created : Date.now(), date: f.date.value, dog: f.dog.value.trim(),
+      client: f.client.value.trim(), phone: f.phone.value.trim(), price, notes: f.notes.value.trim() };
+    if (x) Object.assign(x, rec); else db.grooms.push(rec);
+    save(); closeSheet(); ym = rec.date.slice(0, 7);
+    if (tab !== 'grooms') tab = 'grooms';
+    render(); toast(`${rec.dog} saved – ${money(price)}`);
+  });
+  if (!x) setTimeout(() => (v.dog ? f.price : f.dog).focus(), 50);
+}
+
+function openRent(id) {
+  const x = id ? db.rents.find(r => r.id === id) : null;
+  const lastRent = [...db.rents].sort((a, b) => b.date.localeCompare(a.date))[0];
+  const v = x || { date: defaultDate(), renter: db.settings.renter || (lastRent && lastRent.renter) || '' };
+  sheet(`<h2>${x ? 'Edit table rent' : 'Table rent'} 🪑</h2>
+  <form id="f" autocomplete="off">
+    <label for="r-date">Date</label><input id="r-date" type="date" name="date" required value="${esc(v.date)}">
+    <label for="r-amount">Rent for the day</label><div class="money"><input id="r-amount" name="amount" required inputmode="decimal" placeholder="${lastRent ? (+lastRent.amount).toFixed(2) : '0.00'}" value="${x ? esc((+x.amount).toFixed(2)) : ''}"></div>
+    <label for="r-renter">Who rented the table</label><input id="r-renter" name="renter" autocapitalize="words" placeholder="Subcontractor's name" value="${esc(v.renter || '')}">
+    <label for="r-notes">Notes (optional)</label><textarea id="r-notes" name="notes" rows="2" placeholder="e.g. half day, paid cash">${esc(v.notes || '')}</textarea>
+    <div class="btns">${x ? `<button type="button" class="btn del" onclick="delRec('rents','${x.id}')">🗑</button>` : ''}
+      <button type="button" class="btn sec" onclick="closeSheet()">Cancel</button>
+      <button type="submit" class="btn rentbtn">Save</button></div>
+  </form>`);
+  const f = $('f');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const amount = parseMoney(f.amount.value);
+    if (isNaN(amount) || amount < 0) { f.amount.focus(); return toast('Enter the rent amount'); }
+    if (!f.date.value) { f.date.focus(); return toast('Pick a date'); }
+    const rec = { id: x ? x.id : uid(), created: x ? x.created : Date.now(), date: f.date.value, amount,
+      renter: f.renter.value.trim(), notes: f.notes.value.trim() };
+    if (x) Object.assign(x, rec); else db.rents.push(rec);
+    if (rec.renter && !db.settings.renter) db.settings.renter = rec.renter;
+    save(); closeSheet(); ym = rec.date.slice(0, 7); tab = 'rent';
+    render(); toast(`Rent saved – ${money(amount)}`);
+  });
+  if (!x) setTimeout(() => f.amount.focus(), 50);
+}
+
+function delRec(kind, id) {
+  const rec = db[kind].find(r => r.id === id);
+  const what = kind === 'grooms' ? `${rec.dog}'s groom on ${fmtDateLong(rec.date)}` : `table rent on ${fmtDateLong(rec.date)}`;
+  if (!confirm(`Delete ${what}?`)) return;
+  db[kind] = db[kind].filter(r => r.id !== id);
+  save(); closeSheet(); render(); toast('Deleted');
+}
+
+// ---------- export ----------
+let range = 'month';
+function setRange(b) { range = b.dataset.r; document.querySelectorAll('#rangeSeg button').forEach(x => x.classList.toggle('on', x === b)); }
+function rangeInfo() {
+  if (range === 'all') return { test: () => true, label: 'All records', file: 'All Records' };
+  if (range === 'taxyear') {
+    const yy = +ym.slice(0, 4), mm = +ym.slice(5);
+    const s = (mm >= 4 ? yy : yy - 1), start = s + '-04-06', end = (s + 1) + '-04-05';
+    return { test: x => x.date >= start && x.date <= end, label: `Tax year ${s}/${String(s + 1).slice(2)}`, file: `Tax Year ${s}-${String(s + 1).slice(2)}` };
+  }
+  return { test: x => x.date.startsWith(ym), label: monthLabel(ym), file: monthLabel(ym) };
+}
+function csvText(rows) {
+  return rows.map(r => r.map(v => { v = String(v ?? ''); return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(',')).join('\r\n');
+}
+function buildCSV() {
+  const ri = rangeInfo();
+  const g = db.grooms.filter(ri.test), r = db.rents.filter(ri.test);
+  const recs = [
+    ...g.map(x => [x.date, 'Groom', x.dog, x.client, x.phone, (+x.price).toFixed(2), x.notes]),
+    ...r.map(x => [x.date, 'Table rent', '', x.renter, '', (+x.amount).toFixed(2), x.notes])
+  ].sort((a, b) => a[0].localeCompare(b[0]) || a[1].localeCompare(b[1]));
+  const gt = sum(g, 'price'), rt = sum(r, 'amount');
+  const rows = [['Date', 'Type', 'Dog', 'Client / Renter', 'Phone', 'Amount (GBP)', 'Notes'], ...recs, [],
+    ['', 'Total grooming', `${g.length} dogs`, '', '', gt.toFixed(2), ''],
+    ['', 'Total table rent', `${new Set(r.map(x => x.date)).size} days`, '', '', rt.toFixed(2), ''],
+    ['', 'Total income', '', '', '', (gt + rt).toFixed(2), '']];
+  return { ri, g, r, gt, rt, name: `Mills Dog Grooming ${ri.file}.csv`, text: '\ufeff' + csvText(rows) };
+}
+function markExported() { db.settings.lastExport = today(); save(); }
+function downloadFile(name, text, type) {
+  const blob = new Blob([text], { type });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+async function shareFile(name, text, type, subject, body) {
+  const file = new File([text], name, { type });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: subject, text: body }); return 'shared'; }
+    catch (e) { if (e.name === 'AbortError') return 'cancelled'; }
+  }
+  return 'unsupported';
+}
+async function emailCSV() {
+  const c = buildCSV();
+  if (!c.g.length && !c.r.length) return toast('Nothing logged for that period');
+  const subject = `Mills Dog Grooming – ${c.ri.label}`;
+  const body = `${c.ri.label}\nGrooming: ${money(c.gt)} (${c.g.length} dogs)\nTable rent: ${money(c.rt)}\nTotal: ${money(c.gt + c.rt)}\n\nCSV attached.`;
+  const res = await shareFile(c.name, c.text, 'text/csv', subject, body);
+  if (res === 'shared') { markExported(); render(); return; }
+  if (res === 'cancelled') return;
+  // Fallback: save the file, then open an email draft so it can be attached
+  downloadFile(c.name, c.text, 'text/csv'); markExported();
+  const to = '';
+  location.href = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace('CSV attached.', `Please find attached: ${c.name} (saved in Downloads).`))}`;
+  toast('CSV saved – attach it from Downloads');
+}
+function downloadCSV() {
+  const c = buildCSV();
+  if (!c.g.length && !c.r.length) return toast('Nothing logged for that period');
+  downloadFile(c.name, c.text, 'text/csv'); markExported(); render(); toast('Saved to Downloads');
+}
+async function backup() {
+  const name = `Mills Dog Grooming Backup ${today()}.json`;
+  const text = JSON.stringify({ app: 'mills-grooming-log', version: 1, exported: new Date().toISOString(), grooms: db.grooms, rents: db.rents, settings: db.settings }, null, 1);
+  const res = await shareFile(name, text, 'application/json', 'Mills Dog Grooming backup', `Grooming log backup – ${fmtDateLong(today())}. Keep this email: the file can be restored into the app.`);
+  if (res === 'cancelled') return;
+  if (res === 'unsupported') downloadFile(name, text, 'application/json');
+  markExported(); render(); toast('Backup created');
+}
+$('restorefile').addEventListener('change', e => {
+  const file = e.target.files[0]; e.target.value = '';
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const d = JSON.parse(rd.result);
+      if (!Array.isArray(d.grooms) || !Array.isArray(d.rents)) throw 0;
+      const ids = new Set([...db.grooms, ...db.rents].map(x => x.id));
+      let n = 0;
+      for (const g of d.grooms) if (g && g.id && g.date && !ids.has(g.id)) { db.grooms.push(g); n++; }
+      for (const r of d.rents) if (r && r.id && r.date && !ids.has(r.id)) { db.rents.push(r); n++; }
+      if (d.settings) db.settings = Object.assign({}, d.settings, db.settings);
+      save(); render(); toast(`Restored ${n} record${n === 1 ? '' : 's'}`);
+    } catch (err) { alert("That file doesn't look like a Mills Grooming backup."); }
+  };
+  rd.readAsText(file);
+});
+
+// keep the Android back button from leaving the app while a form is open
+window.addEventListener('popstate', () => { if ($('sheetbg').classList.contains('open')) hideSheet(); });
+const _open = sheet;
+sheet = function (h) { if (!$('sheetbg').classList.contains('open')) history.pushState({ sheet: 1 }, ''); _open(h); };
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+render();
+</script>
+</body>
+</html>
